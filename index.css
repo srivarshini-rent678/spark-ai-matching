@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 240 15% 5%;
+    --foreground: 220 20% 90%;
+
+    --card: 240 12% 9%;
+    --card-foreground: 220 20% 90%;
+    --card-elevated: 240 12% 12%;
+
+    --popover: 240 12% 9%;
+    --popover-foreground: 220 20% 90%;
+
+    --primary: 245 58% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 245 80% 65%;
+
+    --secondary: 180 30% 35%;
+    --secondary-foreground: 180 40% 90%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 245 40% 20%;
+    --accent-foreground: 245 60% 80%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 16%;
+    --input: 240 10% 16%;
+    --ring: 245 58% 58%;
+
+    --radius: 0.75rem;
+
+    --spark-bg-gradient: linear-gradient(180deg, hsl(240 15% 5%) 0%, hsl(245 20% 8%) 100%);
+    --spark-card-glow: 0 0 40px -10px hsl(245 58% 58% / 0.15);
+    --spark-card-border: hsl(240 10% 18%);
+    --spark-text-primary: hsl(220 20% 92%);
+    --spark-text-secondary: hsl(220 10% 60%);
+    --spark-text-tertiary: hsl(220 8% 42%);
+    --spark-accent-teal: hsl(180 40% 45%);
+    --spark-accent-teal-muted: hsl(180 25% 25%);
+    --spark-indigo-soft: hsl(245 40% 30%);
+    --spark-success: hsl(150 50% 45%);
+    --spark-warning: hsl(35 80% 55%);
+
+    --sidebar-background: 240 12% 9%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: 245 58% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 40% 20%;
+    --sidebar-accent-foreground: 245 60% 80%;
+    --sidebar-border: 240 10% 16%;
+    --sidebar-ring: 245 58% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--spark-bg-gradient);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: hsl(245 58% 58% / 0.3);
+    color: hsl(0 0% 100%);
+  }
+}
+
+@layer utilities {
+  .spark-glow {
+    box-shadow: var(--spark-card-glow);
+  }
+
+  .spark-glow-strong {
+    box-shadow: 0 0 60px -10px hsl(245 58% 58% / 0.25);
+  }
+
+  .spark-card {
+    background: hsl(var(--card));
+    border: 1px solid var(--spark-card-border);
+    border-radius: var(--radius);
+  }
+
+  .spark-card-elevated {
+    background: hsl(var(--card-elevated));
+    border: 1px solid var(--spark-card-border);
+    border-radius: var(--radius);
+  }
+
+  .spark-text-gradient {
+    background: linear-gradient(135deg, hsl(245 70% 70%), hsl(180 50% 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .spark-input-glow:focus-within {
+    box-shadow: 0 0 0 2px hsl(245 58% 58% / 0.2), 0 0 30px -5px hsl(245 58% 58% / 0.15);
+    border-color: hsl(245 58% 58% / 0.4);
+  }
+
+  .spark-chip {
+    @apply px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer;
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+    border: 1px solid transparent;
+  }
+
+  .spark-chip-active {
+    background: hsl(245 40% 20%);
+    color: hsl(245 60% 80%);
+    border-color: hsl(245 58% 58% / 0.3);
+  }
+
+  .spark-timeline-dot {
+    @apply w-3 h-3 rounded-full;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 10px hsl(245 58% 58% / 0.4);
+  }
+
+  .spark-timeline-dot-inactive {
+    @apply w-3 h-3 rounded-full;
+    background: hsl(var(--muted));
+  }
+}
